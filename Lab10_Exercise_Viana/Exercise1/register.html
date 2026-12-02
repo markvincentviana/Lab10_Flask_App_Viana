@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Create a New Account</h2>
+<form method="POST">
+    {{ form.hidden_tag() }}
+    <div>
+        {{ form.email.label }}<br>
+        {{ form.email(size=30) }}
+    </div>
+    <div>
+        {{ form.password.label }}<br>
+        {{ form.password(size=30) }}
+    </div>
+    <div>
+        <label>Role:</label><br>
+        <select name="role">
+            <option value="viewer">Viewer (can only view)</option>
+            <option value="admin">Admin (can add/delete)</option>
+        </select>
+    </div>
+    <div>{{ form.submit() }}</div>
+</form>
+{% endblock %}

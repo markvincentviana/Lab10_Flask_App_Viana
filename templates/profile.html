@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Your Profile</h2>
+
+{% with messages = get_flashed_messages() %}
+  {% if messages %}
+    {% for msg in messages %}<p>{{ msg }}</p>{% endfor %}
+  {% endif %}
+{% endwith %}
+
+<div style="margin-bottom: 20px;">
+    {% if current_user.profile_image %}
+    <img src="{{ url_for('static', filename='uploads/' + current_user.profile_image) }}" 
+         alt="Profile Picture" style="width: 150px; height: 150px; object-fit: cover; border-radius: 50%;">
+    {% else %}
+    <div style="width: 150px; height: 150px; background: #ccc; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 48px;">
+        {{ current_user.email[0]|upper }}
+    </div>
+    {% endif %}
+</div>
+
+<p><strong>Email:</strong> {{ current_user.email }}</p>
+<p><strong>Display Name:</strong> {{ current_user.display_name or 'Not set' }}</p>
+<p><strong>Role:</strong> {{ current_user.role.title() }}</p>
+
+<h3>Update Profile</h3>
+<form method="POST" enctype="multipart/form-data">
+    <div>
+        <label>Display Name:</label><br>
+        <input type="text" name="display_name" value="{{ current_user.display_name or '' }}" style="width: 300px;">
+    </div>
+    <div>
+        <label>Profile Picture (JPG, PNG only):</label><br>
+        <input type="file" name="profile_image" accept=".jpg,.jpeg,.png">
+    </div>
+    <div>
+        <button type="submit">Update Profile</button>
+    </div>
+</form>
+{% endblock %}
